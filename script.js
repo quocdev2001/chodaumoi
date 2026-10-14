@@ -75,14 +75,27 @@ function statusBadge(status) {
   return `<span class="status ${status}">${statusLabels[status] || "Chờ giao"}</span>`;
 }
 
-function customerMarkup(name, note = "") {
-  return `<div class="customer-cell">
-    <span class="avatar">${escapeHTML(initials(name))}</span>
-    <div>
-      <div class="customer-name">${escapeHTML(name)}</div>
-      ${note ? `<div class="customer-sub">${escapeHTML(note)}</div>` : ""}
-    </div>
-  </div>`;
+function customerMarkup(name, note = "", address = "") {
+    return `
+        <div class="customer-cell">
+            <span class="avatar">${escapeHTML(initials(name))}</span>
+            <div>
+                <div class="customer-name">${escapeHTML(name)}</div>
+
+                ${address ? `
+                    <div class="customer-sub">
+                        Địa chỉ: ${escapeHTML(address)}
+                    </div>
+                ` : ""}
+
+                ${note ? `
+                    <div class="customer-sub">
+                        Ghi chú: ${escapeHTML(note)}
+                    </div>
+                ` : ""}
+            </div>
+        </div>
+    `;
 }
 
 function orderRow(order, showActions = true) {
@@ -95,7 +108,14 @@ function orderRow(order, showActions = true) {
 
   return `<tr>
     <td><span class="order-id">${escapeHTML(displayOrderId(order.id))}</span></td>
-    <td>${customerMarkup(order.customer, order.note)}</td>
+
+
+        <td>${customerMarkup(
+          order.customer,
+          order.note,
+          order.deliveryAddress
+      )}</td>
+
     <td><span class="price">${money(order.price)}</span></td>
     <td>${formatDate(order.date)}</td>
     <td>${statusBadge(order.status)}</td>
@@ -232,6 +252,7 @@ function openModal(order = null) {
   $("#orderDate").value = order?.date || todayISO();
   $("#deliveryStatus").value = order?.status || "pending";
   $("#orderNote").value = order?.note || "";
+  $("#deliveryAddress").value = order?.deliveryAddress || "";
   $("#modalTitle").textContent = order ? "Chỉnh sửa đơn hàng" : "Tạo đơn hàng mới";
   $("#saveOrderButton").textContent = order ? "Lưu thay đổi" : "Lưu đơn hàng";
   $("#orderModal").classList.remove("hidden");
@@ -251,6 +272,7 @@ function mapDatabaseOrder(row) {
     date: row.order_date || row.created_at?.slice(0, 10) || todayISO(),
     status: dbToStatus[row.delivery_status] || "pending",
     note: row.note || "",
+    deliveryAddress: row.delivery_address || "",
     createdAt: row.created_at || ""
   };
 }
@@ -268,7 +290,7 @@ async function loadOrdersFromCloud(showError = true) {
 
     const { data, error } = await supabaseClient
       .from("orders")
-      .select("id, user_id, customer_name, price, delivery_status, note, order_date, created_at")
+      .select("id, user_id, customer_name, price, delivery_status, note, delivery_address, order_date, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -294,6 +316,7 @@ async function saveOrder(event) {
   const date = $("#orderDate").value || todayISO();
   const status = $("#deliveryStatus").value;
   const note = $("#orderNote").value.trim();
+  const deliveryAddress = $("#deliveryAddress").value.trim();
 
   if (!customer || !Number.isFinite(price) || price < 0) {
     showToast("Vui lòng kiểm tra tên khách và đơn giá.");
@@ -313,7 +336,8 @@ async function saveOrder(event) {
     price,
     order_date: date,
     delivery_status: statusToDb[status],
-    note
+    note,
+    delivery_address: deliveryAddress
   };
 
   const saveButton = $("#saveOrderButton");

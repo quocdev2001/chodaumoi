@@ -59,3 +59,22 @@
   margin: 14px 0 0;
   overflow-wrap: anywhere;
 }
+
+.form-group label {
+    display: block;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #526574;
+    margin-bottom: 8px;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+}

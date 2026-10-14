@@ -108,6 +108,24 @@
       <form id="orderForm">
         <input type="hidden" id="editOrderId">
         <label for="customerName">Tên khách hàng <span>*</span></label><input id="customerName" name="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="100">
+
+
+        
+            <div class="form-group">
+                <label for="deliveryAddress">Địa chỉ giao hàng</label>
+                <input
+                    type="text"
+                    id="deliveryAddress"
+                    name="deliveryAddress"
+                    placeholder="Nhập địa chỉ giao hàng"
+                    autocomplete="street-address"
+                >
+            </div>
+
+
+
+
+
         <div class="form-row"><div><label for="orderPrice">Đơn giá (VND) <span>*</span></label><input id="orderPrice" name="orderPrice" type="number" min="0" step="1" placeholder="Ví dụ: 150000" required></div><div><label for="orderDate">Ngày tạo đơn</label><input id="orderDate" name="orderDate" type="date" required></div></div>
         <label for="deliveryStatus">Tình trạng giao hàng</label><select id="deliveryStatus" name="deliveryStatus"><option value="pending">Chờ giao hàng</option><option value="shipping">Đang giao hàng</option><option value="delivered">Đã giao thành công</option><option value="cancelled">Đã hủy</option></select>
         <label for="orderNote">Ghi chú <small>(không bắt buộc)</small></label><textarea id="orderNote" name="orderNote" rows="3" placeholder="Địa chỉ giao hàng, mặt hàng, số lượng..."></textarea>
