@@ -11,7 +11,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
+  
+      <section id="loginSection" class="login-page">
+        <form id="loginForm" class="login-card">
+          <div class="brand-mark">CĐM</div>
+          <h1>Chợ Đầu Mối</h1>
+          <p>Đăng nhập để quản lý đơn hàng</p>
+
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email"
+            autocomplete="username" required>
+
+          <label for="loginPassword">Mật khẩu</label>
+          <input id="loginPassword" type="password"
+            autocomplete="current-password" required>
+
+          <button class="btn btn-primary" type="submit">
+            Đăng nhập
+          </button>
+          <p id="loginMessage" role="status"></p>
+        </form>
+      </section>
+
+  <div class="app-shell"  id = "appShell" hidden>
+
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Chợ Đầu Mối - Trang chủ">
         <span class="brand-mark">CĐM</span>
@@ -34,6 +57,10 @@
         <div class="mobile-brand"><span class="brand-mark">CĐM</span><strong>Chợ Đầu Mối</strong></div>
         <div class="page-heading"><p class="eyebrow">BẢNG ĐIỀU KHIỂN</p><h1 id="pageTitle">Tổng quan</h1></div>
         <div class="top-actions">
+                <button class="btn btn-outline" id="logoutButton" type="button">
+             Đăng xuất
+                </button>
+
           <span class="today-chip" id="todayLabel"></span>
           <button class="btn btn-primary" id="openAddModal"><span class="plus">＋</span> Tạo đơn hàng</button>
         </div>
@@ -81,7 +108,7 @@
       <form id="orderForm">
         <input type="hidden" id="editOrderId">
         <label for="customerName">Tên khách hàng <span>*</span></label><input id="customerName" name="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="100">
-        <div class="form-row"><div><label for="orderPrice">Đơn giá (¥) <span>*</span></label><input id="orderPrice" name="orderPrice" type="number" min="0" step="1" placeholder="Ví dụ: 15000" required></div><div><label for="orderDate">Ngày tạo đơn</label><input id="orderDate" name="orderDate" type="date" required></div></div>
+        <div class="form-row"><div><label for="orderPrice">Đơn giá (VND) <span>*</span></label><input id="orderPrice" name="orderPrice" type="number" min="0" step="1" placeholder="Ví dụ: 150000" required></div><div><label for="orderDate">Ngày tạo đơn</label><input id="orderDate" name="orderDate" type="date" required></div></div>
         <label for="deliveryStatus">Tình trạng giao hàng</label><select id="deliveryStatus" name="deliveryStatus"><option value="pending">Chờ giao hàng</option><option value="shipping">Đang giao hàng</option><option value="delivered">Đã giao thành công</option><option value="cancelled">Đã hủy</option></select>
         <label for="orderNote">Ghi chú <small>(không bắt buộc)</small></label><textarea id="orderNote" name="orderNote" rows="3" placeholder="Địa chỉ giao hàng, mặt hàng, số lượng..."></textarea>
         <div class="form-hint">Thông tin sẽ được lưu trong trình duyệt trên thiết bị này.</div>
@@ -90,6 +117,9 @@
     </div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
