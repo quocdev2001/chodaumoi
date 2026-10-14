@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>Chợ Đầu Mối | Quản lý đơn hàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Chợ Đầu Mối - Trang chủ">
+        <span class="brand-mark">CĐM</span>
+        <span><strong>Chợ Đầu Mối</strong><small>QUẢN LÝ BÁN HÀNG</small></span>
+      </a>
+      <div class="nav-label">MENU CHÍNH</div>
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Tổng quan</button>
+      <button class="nav-item" data-view="orders"><span class="nav-icon">▤</span> Đơn hàng <span class="nav-count" id="navOrderCount">0</span></button>
+      <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span> Khách hàng</button>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Quản lý gọn gàng</strong>
+        <p>Lưu đơn hàng, theo dõi giao hàng và tra cứu khách nhanh chóng.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Dữ liệu được lưu trên thiết bị này</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">CĐM</span><strong>Chợ Đầu Mối</strong></div>
+        <div class="page-heading"><p class="eyebrow">BẢNG ĐIỀU KHIỂN</p><h1 id="pageTitle">Tổng quan</h1></div>
+        <div class="top-actions">
+          <span class="today-chip" id="todayLabel"></span>
+          <button class="btn btn-primary" id="openAddModal"><span class="plus">＋</span> Tạo đơn hàng</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="welcome-banner">
+          <div><p class="banner-kicker">CHÀO MỪNG BẠN TRỞ LẠI</p><h2>Hôm nay bán hàng thế nào?</h2><p>Theo dõi đơn hàng và tình trạng giao hàng trong một nơi.</p></div>
+          <div class="banner-art" aria-hidden="true"><span class="art-circle"></span><span class="art-box box-one">▦</span><span class="art-box box-two">✓</span><span class="art-leaf">✳</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tổng đơn hàng</span><span class="stat-icon teal">▤</span></div><div class="stat-number" id="statTotal">0</div><div class="stat-foot">Tất cả đơn đã ghi nhận</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Chờ giao hàng</span><span class="stat-icon amber">◷</span></div><div class="stat-number" id="statPending">0</div><div class="stat-foot">Đơn cần xử lý tiếp</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Đang giao</span><span class="stat-icon blue">➜</span></div><div class="stat-number" id="statShipping">0</div><div class="stat-foot">Đơn đang trên đường</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Đã giao thành công</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="statDelivered">0</div><div class="stat-foot">Đơn đã hoàn tất</div></article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header"><div><h3>Đơn hàng gần đây</h3><p>Cập nhật đơn và tình trạng giao hàng mới nhất</p></div><button class="text-button" id="seeAllOrders">Xem tất cả <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>ĐƠN GIÁ</th><th>NGÀY TẠO</th><th>TÌNH TRẠNG</th><th></th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div>
+          <div class="empty-state hidden" id="dashboardEmpty"><div class="empty-illustration">▤</div><strong>Chưa có đơn hàng nào</strong><p>Tạo đơn đầu tiên để bắt đầu quản lý bán hàng.</p><button class="btn btn-primary" id="emptyAddButton">＋ Tạo đơn hàng</button></div>
+        </section>
+      </section>
+
+      <section class="view" id="ordersView">
+        <div class="content-toolbar"><div><h2>Danh sách đơn hàng</h2><p>Tra cứu, chỉnh sửa và cập nhật giao hàng.</p></div><button class="btn btn-primary" id="ordersAddButton">＋ Tạo đơn hàng</button></div>
+        <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="orderSearch" type="search" placeholder="Tìm theo mã đơn hoặc tên khách hàng..."></div><select id="statusFilter" aria-label="Lọc theo tình trạng"><option value="">Tất cả tình trạng</option><option value="pending">Chờ giao</option><option value="shipping">Đang giao</option><option value="delivered">Đã giao</option><option value="cancelled">Đã hủy</option></select><button class="btn btn-outline" id="exportCsv">↓ Xuất CSV</button></div>
+        <section class="panel"><div class="table-wrap"><table><thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>ĐƠN GIÁ</th><th>NGÀY TẠO</th><th>TÌNH TRẠNG</th><th>THAO TÁC</th></tr></thead><tbody id="ordersBody"></tbody></table></div><div class="empty-state hidden" id="ordersEmpty"><div class="empty-illustration">⌕</div><strong>Không tìm thấy đơn hàng</strong><p>Thử đổi từ khóa hoặc tạo đơn hàng mới.</p></div></section>
+      </section>
+
+      <section class="view" id="customersView">
+        <div class="content-toolbar"><div><h2>Khách hàng</h2><p>Danh sách khách hàng được tổng hợp từ các đơn đã lưu.</p></div></div>
+        <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="customerSearch" type="search" placeholder="Tìm tên khách hàng..."></div><span class="result-count" id="customerCount">0 khách hàng</span></div>
+        <section class="customer-grid" id="customerGrid"></section>
+        <div class="empty-state hidden panel" id="customersEmpty"><div class="empty-illustration">♙</div><strong>Chưa có thông tin khách hàng</strong><p>Khách hàng sẽ xuất hiện ở đây sau khi bạn tạo đơn.</p></div>
+      </section>
+      <footer class="main-footer">© <span id="yearLabel"></span> Chợ Đầu Mối <span>•</span> Quản lý bán hàng đơn giản, hiệu quả</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header"><div><p class="eyebrow">THÔNG TIN BÁN HÀNG</p><h2 id="modalTitle">Tạo đơn hàng mới</h2><p>Điền thông tin khách hàng và đơn hàng bên dưới.</p></div><button class="icon-button" id="closeModal" aria-label="Đóng">×</button></div>
+      <form id="orderForm">
+        <input type="hidden" id="editOrderId">
+        <label for="customerName">Tên khách hàng <span>*</span></label><input id="customerName" name="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="100">
+        <div class="form-row"><div><label for="orderPrice">Đơn giá (¥) <span>*</span></label><input id="orderPrice" name="orderPrice" type="number" min="0" step="1" placeholder="Ví dụ: 15000" required></div><div><label for="orderDate">Ngày tạo đơn</label><input id="orderDate" name="orderDate" type="date" required></div></div>
+        <label for="deliveryStatus">Tình trạng giao hàng</label><select id="deliveryStatus" name="deliveryStatus"><option value="pending">Chờ giao hàng</option><option value="shipping">Đang giao hàng</option><option value="delivered">Đã giao thành công</option><option value="cancelled">Đã hủy</option></select>
+        <label for="orderNote">Ghi chú <small>(không bắt buộc)</small></label><textarea id="orderNote" name="orderNote" rows="3" placeholder="Địa chỉ giao hàng, mặt hàng, số lượng..."></textarea>
+        <div class="form-hint">Thông tin sẽ được lưu trong trình duyệt trên thiết bị này.</div>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Hủy</button><button type="submit" class="btn btn-primary" id="saveOrderButton">Lưu đơn hàng</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
