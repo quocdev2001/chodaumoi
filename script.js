@@ -75,12 +75,22 @@ function statusBadge(status) {
   return `<span class="status ${status}">${statusLabels[status] || "Chờ giao"}</span>`;
 }
 
-function customerMarkup(name, note = "", address = "") {
+function customerMarkup(name, note = "", address = "", phone = "") {
     return `
         <div class="customer-cell">
             <span class="avatar">${escapeHTML(initials(name))}</span>
             <div>
                 <div class="customer-name">${escapeHTML(name)}</div>
+
+
+                                ${phone ? `
+                  <div class="customer-sub">
+                    SĐT: ${escapeHTML(phone)}
+                  </div>
+                ` : ""}
+
+
+
 
                 ${address ? `
                     <div class="customer-sub">
@@ -113,8 +123,10 @@ function orderRow(order, showActions = true) {
         <td>${customerMarkup(
           order.customer,
           order.note,
-          order.deliveryAddress
-      )}</td>
+          order.deliveryAddress,
+          order.customerPhone
+      )}
+      </td>
 
     <td><span class="price">${money(order.price)}</span></td>
     <td>${formatDate(order.date)}</td>
@@ -248,6 +260,7 @@ function openModal(order = null) {
   $("#orderForm").reset();
   $("#editOrderId").value = order?.id || "";
   $("#customerName").value = order?.customer || "";
+  $("#customerPhone").value = order?.customerPhone || "";
   $("#orderPrice").value = order?.price ?? "";
   $("#orderDate").value = order?.date || todayISO();
   $("#deliveryStatus").value = order?.status || "pending";
@@ -268,6 +281,7 @@ function mapDatabaseOrder(row) {
   return {
     id: row.id,
     customer: row.customer_name,
+    customerPhone: row.customer_phone || "",
     price: Number(row.price),
     date: row.order_date || row.created_at?.slice(0, 10) || todayISO(),
     status: dbToStatus[row.delivery_status] || "pending",
@@ -276,6 +290,7 @@ function mapDatabaseOrder(row) {
     createdAt: row.created_at || ""
   };
 }
+
 
 async function loadOrdersFromCloud(showError = true) {
   if (loadingOrders) return;
@@ -290,7 +305,7 @@ async function loadOrdersFromCloud(showError = true) {
 
     const { data, error } = await supabaseClient
       .from("orders")
-      .select("id, user_id, customer_name, price, delivery_status, note, delivery_address, order_date, created_at")
+      .select("id, user_id, customer_name, customer_phone, price, delivery_status, note, delivery_address, order_date, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
@@ -312,6 +327,7 @@ async function saveOrder(event) {
   const existing = orders.find(order => order.id === id);
 
   const customer = $("#customerName").value.trim();
+  const customerPhone = $("#customerPhone").value.trim();
   const price = Number($("#orderPrice").value);
   const date = $("#orderDate").value || todayISO();
   const status = $("#deliveryStatus").value;
@@ -333,6 +349,7 @@ async function saveOrder(event) {
 
   const payload = {
     customer_name: customer,
+    customer_phone: customerPhone,
     price,
     order_date: date,
     delivery_status: statusToDb[status],

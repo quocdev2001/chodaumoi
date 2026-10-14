@@ -107,8 +107,19 @@
       <div class="modal-header"><div><p class="eyebrow">THÔNG TIN BÁN HÀNG</p><h2 id="modalTitle">Tạo đơn hàng mới</h2><p>Điền thông tin khách hàng và đơn hàng bên dưới.</p></div><button class="icon-button" id="closeModal" aria-label="Đóng">×</button></div>
       <form id="orderForm">
         <input type="hidden" id="editOrderId">
-        <label for="customerName">Tên khách hàng <span>*</span></label><input id="customerName" name="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="100">
+        <label for="customerName">Tên khách hàng <span>*</span></label>
+        <input id="customerName" name="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn An" required maxlength="100">
 
+
+
+                <label for="customerPhone">Số điện thoại</label>
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  name="customerPhone"
+                  placeholder="Nhập số điện thoại"
+                  autocomplete="tel"
+                >
 
         
             <div class="form-group">
