@@ -631,29 +631,29 @@ initializeApp();
 
 
 
-
-// Các sự kiện của cửa sổ chi tiết đơn hàng
+ // Các sự kiện của cửa sổ chi tiết đơn hàng
 const closeDetailModalButton = $("#closeDetailModal");
 const closeDetailButton = $("#closeDetailButton");
 const detailModalElement = $("#detailModal");
 const editDetailButton = $("#editDetailButton");
 
-if (
-    closeDetailModalButton &&
-    closeDetailButton &&
-    detailModalElement &&
-    editDetailButton
-) {
-    closeDetailModalButton.addEventListener("click", closeDetailModal);
+if (closeDetailModalButton) {
+    closeDetailModalButton.onclick = closeDetailModal;
+}
 
-    closeDetailButton.addEventListener("click", closeDetailModal);
+if (closeDetailButton) {
+    closeDetailButton.onclick = closeDetailModal;
+}
 
+if (detailModalElement) {
     detailModalElement.addEventListener("click", event => {
         if (event.target === detailModalElement) {
             closeDetailModal();
         }
     });
+}
 
+if (editDetailButton) {
     editDetailButton.addEventListener("click", () => {
         const order = orders.find(item => item.id === detailOrderId);
 
@@ -666,11 +666,5 @@ if (
         closeDetailModal();
         openModal(order);
     });
-} else {
-    console.error("Thiếu phần tử HTML của cửa sổ chi tiết:", {
-        closeDetailModalButton,
-        closeDetailButton,
-        detailModalElement,
-        editDetailButton
-    });
 }
+
