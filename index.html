@@ -150,5 +150,87 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase.js"></script>
   <script src="script.js"></script>
+
+
+
+
+<!-- Modal chi tiết đơn hàng -->
+<div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal detail-modal">
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">THÔNG TIN ĐƠN HÀNG</p>
+                <h2>Chi tiết đơn hàng</h2>
+                <p id="detailOrderId" class="order-id"></p>
+            </div>
+            <button type="button" id="closeDetailModal" class="icon-button" aria-label="Đóng">
+                &times;
+            </button>
+        </div>
+
+        <div class="detail-content">
+            <div class="detail-customer">
+                <span class="avatar" id="detailAvatar">KH</span>
+                <div>
+                    <div class="detail-label">Tên khách hàng</div>
+                    <h3 id="detailCustomerName">—</h3>
+                </div>
+            </div>
+
+            <div class="detail-info-row">
+                <span class="detail-icon">☎</span>
+                <div>
+                    <div class="detail-label">Số điện thoại</div>
+                    <div id="detailCustomerPhone">Chưa có thông tin</div>
+                </div>
+            </div>
+
+            <div class="detail-info-row">
+                <span class="detail-icon">⌖</span>
+                <div>
+                    <div class="detail-label">Địa chỉ giao hàng</div>
+                    <div id="detailAddress">Chưa có thông tin</div>
+                </div>
+            </div>
+
+            <div class="detail-info-row">
+                <span class="detail-icon">▦</span>
+                <div>
+                    <div class="detail-label">Ngày đặt hàng</div>
+                    <div id="detailDate">—</div>
+                </div>
+            </div>
+
+            <div class="detail-info-row">
+                <span class="detail-icon">◷</span>
+                <div>
+                    <div class="detail-label">Trạng thái giao hàng</div>
+                    <div id="detailStatus">—</div>
+                </div>
+            </div>
+
+            <div class="detail-note" id="detailNoteBox">
+                <div class="detail-label">Ghi chú</div>
+                <div id="detailNote"></div>
+            </div>
+
+            <div class="detail-total">
+                <span>Tổng tiền đơn hàng</span>
+                <strong id="detailPrice">0 ₫</strong>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" id="closeDetailButton" class="btn-secondary">
+                Đóng
+            </button>
+            <button type="button" id="editDetailButton" class="btn-primary">
+                Sửa đơn hàng
+            </button>
+        </div>
+    </div>
+</div>
+
+
 </body>
 </html>

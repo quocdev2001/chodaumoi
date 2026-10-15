@@ -114,7 +114,7 @@ function orderRow(order, showActions = true) {
          <button class="small-action" data-action="edit" data-id="${escapeHTML(order.id)}">Sửa</button>
          <button class="small-action" data-action="delete" data-id="${escapeHTML(order.id)}">Xóa</button>
        </div>`
-    : `<button class="small-action" data-action="edit" data-id="${escapeHTML(order.id)}">Chi tiết</button>`;
+    : `<button class="small-action" data-action="detail" data-id="${escapeHTML(order.id)}">Chi tiết</button>`;
 
   return `<tr>
     <td><span class="order-id">${escapeHTML(displayOrderId(order.id))}</span></td>
@@ -276,6 +276,33 @@ function closeModal() {
   $("#orderModal").classList.add("hidden");
 }
 
+
+let detailOrderId = null;
+
+function openDetailModal(order) {
+    detailOrderId = order.id;
+
+    $("#detailOrderId").textContent = displayOrderId(order.id);
+    $("#detailCustomerName").textContent = order.customer || "—";
+    $("#detailCustomerPhone").textContent =
+        order.customerPhone || "Chưa có thông tin";
+    $("#detailAddress").textContent =
+        order.deliveryAddress || "Chưa có thông tin";
+    $("#detailDate").textContent = formatDate(order.date);
+    $("#detailStatus").textContent =
+        statusLabels[order.status] || "Chờ giao";
+    $("#detailPrice").textContent = money(order.price);
+
+    $("#detailNote").textContent = order.note || "Không có ghi chú";
+    $("#detailNoteBox").hidden = !order.note;
+
+    $("#detailModal").classList.remove("hidden");
+}
+
+function closeDetailModal() {
+    $("#detailModal").classList.add("hidden");
+}
+
 // Chuyển bản ghi Supabase sang cấu trúc mà giao diện đang sử dụng.
 function mapDatabaseOrder(row) {
   return {
@@ -383,9 +410,11 @@ async function saveOrder(event) {
 
     if (result.error) throw result.error;
 
-    closeModal();
+    closeModal();    
     await loadOrdersFromCloud(false);
     showToast(existing ? "Đã cập nhật đơn hàng." : "Đã lưu đơn hàng lên đám mây.");
+
+
   } catch (error) {
     console.error("Lỗi lưu đơn hàng:", error);
     showToast("Không lưu được đơn hàng. Kiểm tra cột và quyền trong Supabase.");
@@ -400,6 +429,11 @@ async function handleTableAction(event) {
 
   const order = orders.find(item => item.id === button.dataset.id);
   if (!order) return;
+
+    if (button.dataset.action === "detail") {
+      openDetailModal(order);
+      return;
+  }
 
   if (button.dataset.action === "edit") {
     openModal(order);
@@ -593,3 +627,50 @@ async function initializeApp() {
 }
 
 initializeApp();
+
+
+
+
+
+// Các sự kiện của cửa sổ chi tiết đơn hàng
+const closeDetailModalButton = $("#closeDetailModal");
+const closeDetailButton = $("#closeDetailButton");
+const detailModalElement = $("#detailModal");
+const editDetailButton = $("#editDetailButton");
+
+if (
+    closeDetailModalButton &&
+    closeDetailButton &&
+    detailModalElement &&
+    editDetailButton
+) {
+    closeDetailModalButton.addEventListener("click", closeDetailModal);
+
+    closeDetailButton.addEventListener("click", closeDetailModal);
+
+    detailModalElement.addEventListener("click", event => {
+        if (event.target === detailModalElement) {
+            closeDetailModal();
+        }
+    });
+
+    editDetailButton.addEventListener("click", () => {
+        const order = orders.find(item => item.id === detailOrderId);
+
+        if (!order) {
+            showToast("Không tìm thấy đơn hàng.");
+            closeDetailModal();
+            return;
+        }
+
+        closeDetailModal();
+        openModal(order);
+    });
+} else {
+    console.error("Thiếu phần tử HTML của cửa sổ chi tiết:", {
+        closeDetailModalButton,
+        closeDetailButton,
+        detailModalElement,
+        editDetailButton
+    });
+}
