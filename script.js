@@ -299,9 +299,35 @@ function openDetailModal(order) {
     $("#detailModal").classList.remove("hidden");
 }
 
-function closeDetailModal() {
-    $("#detailModal").classList.add("hidden");
-}
+    function closeDetailModal() {
+        const modal = document.querySelector("#detailModal");
+
+        if (modal) {
+            modal.classList.add("hidden");
+        }
+
+        detailOrderId = null;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Chuyển bản ghi Supabase sang cấu trúc mà giao diện đang sử dụng.
 function mapDatabaseOrder(row) {
@@ -631,20 +657,29 @@ initializeApp();
 
 
 
- // Các sự kiện của cửa sổ chi tiết đơn hàng
-const closeDetailModalButton = $("#closeDetailModal");
-const closeDetailButton = $("#closeDetailButton");
-const detailModalElement = $("#detailModal");
-const editDetailButton = $("#editDetailButton");
+// Các sự kiện của cửa sổ chi tiết đơn hàng
+const closeDetailModalButton = document.querySelector("#closeDetailModal");
+const closeDetailButton = document.querySelector("#closeDetailButton");
+const detailModalElement = document.querySelector("#detailModal");
+const editDetailButton = document.querySelector("#editDetailButton");
 
+// Nút X
 if (closeDetailModalButton) {
-    closeDetailModalButton.onclick = closeDetailModal;
+    closeDetailModalButton.addEventListener("click", event => {
+        event.preventDefault();
+        closeDetailModal();
+    });
 }
 
+// Nút Đóng
 if (closeDetailButton) {
-    closeDetailButton.onclick = closeDetailModal;
+    closeDetailButton.addEventListener("click", event => {
+        event.preventDefault();
+        closeDetailModal();
+    });
 }
 
+// Nhấn bên ngoài cửa sổ để đóng
 if (detailModalElement) {
     detailModalElement.addEventListener("click", event => {
         if (event.target === detailModalElement) {
@@ -653,9 +688,12 @@ if (detailModalElement) {
     });
 }
 
+// Nút Sửa đơn hàng
 if (editDetailButton) {
     editDetailButton.addEventListener("click", () => {
-        const order = orders.find(item => item.id === detailOrderId);
+        const order = orders.find(
+            item => item.id === detailOrderId
+        );
 
         if (!order) {
             showToast("Không tìm thấy đơn hàng.");
@@ -667,4 +705,3 @@ if (editDetailButton) {
         openModal(order);
     });
 }
-
