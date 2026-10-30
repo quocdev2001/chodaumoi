@@ -228,3 +228,212 @@
         flex: 1;
     }
 }
+
+
+
+
+
+
+/* =================================
+   MOBILE RESPONSIVE IMPROVEMENTS
+   ================================= */
+
+@media (max-width: 760px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .main {
+        padding: 16px 12px 24px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .top-actions {
+        gap: 10px;
+    }
+
+    .btn {
+        min-height: 44px;
+        padding: 12px 16px;
+        font-size: 13px;
+    }
+
+    /* Thống kê */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-number {
+        font-size: 25px;
+    }
+
+    .stat-top {
+        font-size: 11px;
+    }
+
+    /* Thanh tìm kiếm */
+    .search-box {
+        min-height: 46px;
+    }
+
+    .search-box input {
+        font-size: 14px;
+    }
+
+    .filter-bar select {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    /* Bảng đơn hàng */
+    .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table-wrap table {
+        min-width: 680px;
+    }
+
+    th {
+        font-size: 11px;
+        padding: 14px 12px;
+    }
+
+    td {
+        font-size: 13px;
+        padding: 14px 12px;
+    }
+
+    .customer-name {
+        font-size: 13px;
+    }
+
+    .customer-sub {
+        font-size: 11px;
+    }
+
+    .price {
+        font-size: 13px;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+
+    .small-action {
+        min-height: 38px;
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    /* Thẻ khách hàng */
+    .customer-card {
+        padding: 17px;
+    }
+
+    .customer-card h3 {
+        font-size: 15px;
+    }
+
+    .customer-card small {
+        font-size: 12px;
+    }
+
+    /* Modal */
+    .modal {
+        width: 100%;
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .modal label,
+    .form-row label {
+        font-size: 13px;
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+        min-height: 46px;
+        font-size: 16px;
+    }
+
+    .modal-footer,
+    .modal-actions {
+        gap: 10px;
+    }
+
+    .modal-footer button,
+    .modal-actions button {
+        min-height: 46px;
+        font-size: 14px;
+    }
+
+    /* Chi tiết đơn hàng */
+    .detail-content {
+        gap: 19px;
+    }
+
+    .detail-label {
+        font-size: 13px;
+    }
+
+    .detail-customer-info h3,
+    .detail-customer h3 {
+        font-size: 17px;
+    }
+
+    .detail-info-row {
+        gap: 12px;
+    }
+
+    .detail-total strong {
+        font-size: 25px;
+    }
+
+    /* Nút thao tác dễ chạm */
+    button {
+        touch-action: manipulation;
+    }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 380px) {
+
+    .main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .welcome-banner {
+        padding: 18px 15px;
+    }
+
+    .stat-card {
+        padding: 11px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+
+    .modal {
+        padding: 16px;
+    }
+}
