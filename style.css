@@ -437,3 +437,97 @@
         padding: 16px;
     }
 }
+
+
+
+
+/* MOBILE: HIỂN THỊ ĐƠN HÀNG DẠNG CARD */
+@media (max-width: 760px) {
+
+    .table-wrap {
+        overflow: visible;
+    }
+
+    .table-wrap table {
+        width: 100%;
+        min-width: 0 !important;
+        border-collapse: separate;
+        border-spacing: 0 12px;
+        white-space: normal;
+    }
+
+    .table-wrap thead {
+        display: none;
+    }
+
+    .table-wrap tbody {
+        display: block;
+        padding: 0 10px 12px;
+    }
+
+    .table-wrap tbody tr {
+        display: block;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+        background: #fff;
+        border: 1px solid #e7edf0;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(28,54,65,.05);
+    }
+
+    .table-wrap tbody td {
+        display: grid;
+        grid-template-columns: 105px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        padding: 10px 0;
+        border-bottom: 1px solid #edf1f2;
+        font-size: 13px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .table-wrap tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    .table-wrap tbody td::before {
+        content: attr(data-label);
+        color: #718096;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .customer-cell {
+        min-width: 0;
+        align-items: flex-start;
+    }
+
+    .customer-cell > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .customer-name {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .customer-sub {
+        font-size: 12px;
+        line-height: 1.6;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .row-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .small-action {
+        min-height: 40px;
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+}
