@@ -573,13 +573,21 @@ $$(".nav-item").forEach(button =>
   button.addEventListener("click", () => switchView(button.dataset.view))
 );
 
-["#openAddModal", "#emptyAddButton", "#ordersAddButton"].forEach(selector =>
-  $(selector).addEventListener("click", () => openModal())
-);
+
+
+["#openAddModal", "#emptyAddButton", "#ordersAddButton"].forEach(selector => {
+    const button = $(selector);
+
+    if (button) {
+        button.addEventListener("click", () => openModal());
+    }
+});
+
+
+
 
 $("#closeModal").addEventListener("click", closeModal);
 $("#cancelModal").addEventListener("click", closeModal);
-
 $("#orderModal").addEventListener("click", event => {
   if (event.target === $("#orderModal")) closeModal();
 });
