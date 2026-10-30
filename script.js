@@ -108,31 +108,39 @@ function customerMarkup(name, note = "", address = "", phone = "") {
     `;
 }
 
+
 function orderRow(order, showActions = true) {
-  const actionButtons = showActions
-    ? `<div class="row-actions">
-         <button class="small-action" data-action="edit" data-id="${escapeHTML(order.id)}">Sửa</button>
-         <button class="small-action" data-action="delete" data-id="${escapeHTML(order.id)}">Xóa</button>
-       </div>`
-    : `<button class="small-action" data-action="detail" data-id="${escapeHTML(order.id)}">Chi tiết</button>`;
+    const actionButtons = showActions
+        ? `<div class="row-actions">
+            <button class="small-action" data-action="edit" data-id="${escapeHTML(order.id)}">Sửa</button>
+            <button class="small-action" data-action="delete" data-id="${escapeHTML(order.id)}">Xóa</button>
+           </div>`
+        : `<button class="small-action" data-action="detail" data-id="${escapeHTML(order.id)}">Chi tiết</button>`;
 
-  return `<tr>
-    <td><span class="order-id">${escapeHTML(displayOrderId(order.id))}</span></td>
+    return `<tr>
+        <td data-label="Mã đơn">
+            <span class="order-id">${escapeHTML(displayOrderId(order.id))}</span>
+        </td>
 
+        <td data-label="Khách hàng">
+            ${customerMarkup(
+                order.customer,
+                order.note,
+                order.deliveryAddress,
+                order.customerPhone
+            )}
+        </td>
 
-        <td>${customerMarkup(
-          order.customer,
-          order.note,
-          order.deliveryAddress,
-          order.customerPhone
-      )}
-      </td>
+        <td data-label="Đơn giá">
+            <span class="price">${money(order.price)}</span>
+        </td>
 
-    <td><span class="price">${money(order.price)}</span></td>
-    <td>${formatDate(order.date)}</td>
-    <td>${statusBadge(order.status)}</td>
-    <td>${actionButtons}</td>
-  </tr>`;
+        <td data-label="Ngày tạo">${formatDate(order.date)}</td>
+
+        <td data-label="Tình trạng">${statusBadge(order.status)}</td>
+
+        <td data-label="Thao tác">${actionButtons}</td>
+    </tr>`;
 }
 
 function renderDashboard() {
@@ -488,46 +496,8 @@ async function handleTableAction(event) {
   }
 }
 
-function exportCSV() {
-  const headers = [
-    "Mã đơn",
-    "Tên khách hàng",
-    "Đơn giá (VND)",
-    "Ngày tạo",
-    "Tình trạng giao hàng",
-    "Ghi chú"
-  ];
 
-  const rows = orders.map(o => [
-    displayOrderId(o.id),
-    o.customer,
-    o.price,
-    o.date,
-    statusLabels[o.status] || o.status,
-    o.note
-  ]);
 
-  const csv = [headers, ...rows]
-    .map(row => row.map(value =>
-      `"${String(value ?? "").replace(/"/g, '""')}"`
-    ).join(","))
-    .join("\r\n");
-
-  const blob = new Blob(["\ufeff" + csv], {
-    type: "text/csv;charset=utf-8;"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `cho-dau-moi-don-hang-${todayISO()}.csv`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-
-  showToast("Đã xuất danh sách đơn hàng ra CSV.");
-}
 
 // Đăng nhập
 $("#loginForm").addEventListener("submit", async event => {
@@ -625,8 +595,6 @@ $("#orderSearch").addEventListener("input", renderOrders);
 $("#statusFilter").addEventListener("change", renderOrders);
 $("#customerSearch").addEventListener("input", renderCustomers);
 $("#seeAllOrders").addEventListener("click", () => switchView("orders"));
-$("#exportCsv").addEventListener("click", exportCSV);
-
 $("#todayLabel").textContent = new Intl.DateTimeFormat("vi-VN", {
   weekday: "long",
   day: "2-digit",
