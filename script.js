@@ -3,27 +3,30 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
 const statusLabels = {
-  pending: "Chờ giao",
-  shipping: "Đang giao",
-  delivered: "Đã giao",
-  cancelled: "Đã hủy"
+    pending: "Đang ở Nhật",
+    shipping: "Đang bay",
+    delivered: "Đã về VN"
 };
 
 const dbToStatus = {
-  "Chờ giao": "pending",
-  "Chờ giao hàng": "pending",
-  "Đang giao": "shipping",
-  "Đang giao hàng": "shipping",
-  "Đã giao": "delivered",
-  "Đã giao thành công": "delivered",
-  "Đã hủy": "cancelled"
+    "Đang ở Nhật": "pending",
+    "Đang bay": "shipping",
+    "Đã về VN": "delivered",
+
+    // Tương thích dữ liệu cũ
+    "Chờ giao": "pending",
+    "Chờ giao hàng": "pending",
+    "Đang giao": "shipping",
+    "Đang giao hàng": "shipping",
+    "Đã giao": "delivered",
+    "Đã giao thành công": "delivered",
+    "Đã hủy": "cancelled"
 };
 
 const statusToDb = {
-  pending: "Chờ giao",
-  shipping: "Đang giao",
-  delivered: "Đã giao",
-  cancelled: "Đã hủy"
+    pending: "Đang ở Nhật",
+    shipping: "Đang bay",
+    delivered: "Đã về VN"
 };
 
 let orders = [];

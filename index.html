@@ -88,7 +88,14 @@
 
       <section class="view" id="ordersView">
         <div class="content-toolbar"><div><h2>Danh sách đơn hàng</h2><p>Tra cứu, chỉnh sửa và cập nhật giao hàng.</p></div></div>
-        <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="orderSearch" type="search" placeholder="Tìm theo mã đơn hoặc tên khách hàng..."></div><select id="statusFilter" aria-label="Lọc theo tình trạng"><option value="">Tất cả tình trạng</option><option value="pending">Chờ giao</option><option value="shipping">Đang giao</option><option value="delivered">Đã giao</option><option value="cancelled">Đã hủy</option></select></div>
+        <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="orderSearch" type="search" placeholder="Tìm theo mã đơn hoặc tên khách hàng...">
+        </div>
+      <select id="statusFilter" aria-label="Lọc theo tình trạng">
+    <option value="">Tất cả tình trạng</option>
+    <option value="pending">Đang ở Nhật</option>
+    <option value="shipping">Đang bay</option>
+    <option value="delivered">Đã về VN</option></select>
+</div>
         <section class="panel"><div class="table-wrap"><table><thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>ĐƠN GIÁ</th><th>NGÀY TẠO</th><th>TÌNH TRẠNG</th><th>THAO TÁC</th></tr></thead><tbody id="ordersBody"></tbody></table></div><div class="empty-state hidden" id="ordersEmpty"><div class="empty-illustration">⌕</div><strong>Không tìm thấy đơn hàng</strong><p>Thử đổi từ khóa hoặc tạo đơn hàng mới.</p></div></section>
       </section>
 
@@ -138,7 +145,12 @@
 
 
         <div class="form-row"><div><label for="orderPrice">Đơn giá (VND) <span>*</span></label><input id="orderPrice" name="orderPrice" type="number" min="0" step="1" placeholder="Ví dụ: 150000" required></div><div><label for="orderDate">Ngày tạo đơn</label><input id="orderDate" name="orderDate" type="date" required></div></div>
-        <label for="deliveryStatus">Tình trạng giao hàng</label><select id="deliveryStatus" name="deliveryStatus"><option value="pending">Chờ giao hàng</option><option value="shipping">Đang giao hàng</option><option value="delivered">Đã giao thành công</option><option value="cancelled">Đã hủy</option></select>
+        <label for="deliveryStatus">Tình trạng giao hàng</label>
+        <select id="deliveryStatus" name="deliveryStatus">
+    <option value="pending">Đang ở Nhật</option>
+    <option value="shipping">Đang bay</option>
+    <option value="delivered">Đã về VN</option>
+      </select>
         <label for="orderNote">Ghi chú <small>(không bắt buộc)</small></label><textarea id="orderNote" name="orderNote" rows="3" placeholder="Địa chỉ giao hàng, mặt hàng, số lượng..."></textarea>
         <div class="form-hint">Thông tin sẽ được lưu trong trình duyệt trên thiết bị này.</div>
         <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Hủy</button><button type="submit" class="btn btn-primary" id="saveOrderButton">Lưu đơn hàng</button></div>
