@@ -532,3 +532,109 @@
         font-size: 13px;
     }
 }
+
+
+
+
+
+/* Tổng đơn hàng có thể nhấn */
+.stat-card-clickable {
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.stat-card-clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #173e4518;
+}
+
+.stat-card-clickable:focus-visible,
+.customer-card-clickable:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 3px;
+}
+
+/* Tên khách hàng có thể nhấn */
+.customer-name-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #263f49;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.customer-name-button:hover {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+/* Thẻ khách hàng */
+.customer-card-clickable {
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.customer-card-clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #173e4518;
+}
+
+.customer-card-hint {
+  margin-top: 13px;
+  color: #0f766e;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Modal chi tiết khách */
+.customer-detail-modal {
+  width: min(100%, 680px);
+}
+
+.customer-detail-info {
+  display: grid;
+  gap: 15px;
+  padding: 16px;
+  background: #f7faf9;
+  border-radius: 12px;
+}
+
+.customer-history {
+  margin-top: 22px;
+}
+
+.customer-history h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.customer-history .table-wrap {
+  overflow-x: auto;
+}
+
+.customer-history table {
+  width: 100%;
+  min-width: 520px;
+}
+
+@media (max-width: 600px) {
+  .customer-detail-modal {
+    padding: 17px;
+  }
+
+  .customer-detail-info {
+    padding: 13px;
+  }
+}
+
+
+.order-row-clickable {
+  cursor: pointer;
+}
+
+.order-row-clickable:hover {
+  background-color: #f5f9fa;
+}
